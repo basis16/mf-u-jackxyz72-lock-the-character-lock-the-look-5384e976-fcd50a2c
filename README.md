@@ -20,6 +20,7 @@ Fill the bracketed CHAR LOCK and STYLE slots once for your original character, b
 
 - No dependencies; `main.ts` uses only Node's built-in `node:fs` and writes deterministically, so repeated runs produce a byte-identical `/output/entry.txt`.
 - The entry text is original and dense by design: character lock, style lock, shot template, negative prompt, sound lock, QC/finish, and fixes in six numbered lines.
+- Revision check: recounting the template literal in `main.ts` (five internal newlines included, no trailing newline) gives exactly 997 characters — just 3 under the 1,000-character gate. That near-zero margin is intentional density, not slack to spend: the FIX line maps each failure mode to one corrective lever, so any future wording change must be character-neutral or shorter to stay inside the gate.
 
 ---
 
