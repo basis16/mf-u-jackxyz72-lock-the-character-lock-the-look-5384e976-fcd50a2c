@@ -1,6 +1,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const entry = "1 LOCK: Make one reference sheet: front/side/back, expressions, outfit, palette hex, proportions, signature prop. Name anchors: 'Mira: copper bob, green eyes, yellow raincoat, freckle left cheek.'\n2 SCENE PROMPT: '[anchors verbatim], [action], [setting], [shot size/camera move], [lighting], same 2D style, consistent face/outfit' + attach the reference sheet every generation.\n3 CONTINUITY: Same seed/model/version; never redesign in text - change only action/setting/camera. Log scene, seed, prompt, approved frame; use last approved frame as next start frame.\n4 VOICE: Fixed voice profile (age, accent, pace, tone) + same TTS voice ID; generate dialogue first, lip-sync to audio, simple mouth shapes, subtitles last.\n5 NEGATIVE: different face/hair/outfit, extra fingers/limbs, morphing, watermark, text.\n6 FINISH: Upscale once, match color/grain across cuts, export same fps/resolution.";
+const entry = `1 CHAR LOCK (verbatim): [name/age/build/head-ratio/face/eyes/hair+hex/skin/mark/outfit+hex/prop], e.g. Mira/copper bob/yellow coat/freckle. Ref front/side/back+6 expr/poses/palette+hero.
+2 STYLE: [medium/line/shading/palette/aspect/24fps]; same model/version/seed; attach ref+hero; char-ID/LoRA/adapter, fixed wt if avail.
+3 SHOT: [CHAR]+[STYLE], [action+emotion], [place/time], [shot/lens/move], [light]; same wardrobe/prop/bg; start=approved frame. NEG: new face/hair/outfit/colors, age drift, extra fingers/limbs, morphing, flicker, text, watermark.
+4 SOUND: 1 voice ID [age/accent/pitch/pace/tone]; dialogue first, trim pauses, lip-sync to audio; low ambience, ducked music, SFX on visible action, -14 LUFS.
+5 QC: check face/outfit/prop vs ref; redo failures. Deflicker/fix hands/artifacts, interpolate 24/30fps, upscale 2x last, match color/grain; H.264, fixed res/fps.
+6 FIX: drift>raise ref/LoRA,shorter shot; outfit>repeat hex; lip-sync>re-time,front 3/4; flicker>less motion,lock seed/bg.`;
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry, "utf8");
